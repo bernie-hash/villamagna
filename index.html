@@ -565,6 +565,7 @@
       font-family: var(--font-title, inherit); font-weight: 600; font-size: 1.1rem;
       color: var(--pine-dark); margin-bottom: 14px; padding: 0;
     }
+    .step legend + .cal-help { margin: -8px 0 14px; font-size: 0.92rem; color: var(--muted); }
     .cal { display: flex; align-items: flex-start; gap: 10px; }
     .cal-nav {
       flex: 0 0 40px; height: 40px; border-radius: 50%; border: 1.5px solid #d9d3c4; background: var(--white);
@@ -924,6 +925,7 @@
 
               <fieldset class="step">
                 <legend data-i18n="cal.step">1. Elegí tus fechas</legend>
+                <p class="cal-help" data-i18n="cal.help">Tocá el día de llegada y después el de salida.</p>
                 <div class="cal">
                   <button type="button" class="cal-nav" id="calPrev" data-i18n-aria="cal.prev" aria-label="Mes anterior">‹</button>
                   <div class="cal-months" id="calMonths"></div>
@@ -1095,7 +1097,7 @@
         "form.title": "Solicitud de reserva",
         "form.text": "Elegí tus fechas, completá tus datos y enviá la solicitud por WhatsApp. Te confirmamos la reserva a la brevedad.",
         "rules.nights": "Estadía mínima: 2 noches", "rules.guests": "Hasta 2 personas",
-        "cal.step": "1. Elegí tus fechas", "cal.prev": "Mes anterior", "cal.next": "Mes siguiente",
+        "cal.step": "1. Elegí tus fechas", "cal.help": "Tocá el día de llegada y después el de salida.", "cal.prev": "Mes anterior", "cal.next": "Mes siguiente",
         "cal.free": "Disponible", "cal.booked": "Ocupado", "cal.stay": "Tu estadía",
         "cal.pickIn": "Tocá el día de llegada.",
         "cal.pickOut": "Llegada {in}. Ahora tocá el día de salida (mínimo 2 noches).",
@@ -1144,7 +1146,7 @@
         "form.title": "Solicitação de reserva",
         "form.text": "Escolha suas datas, preencha seus dados e envie a solicitação pelo WhatsApp. Confirmaremos a reserva em breve.",
         "rules.nights": "Estadia mínima: 2 noites", "rules.guests": "Até 2 pessoas",
-        "cal.step": "1. Escolha suas datas", "cal.prev": "Mês anterior", "cal.next": "Próximo mês",
+        "cal.step": "1. Escolha suas datas", "cal.help": "Toque no dia de chegada e depois no de saída.", "cal.prev": "Mês anterior", "cal.next": "Próximo mês",
         "cal.free": "Disponível", "cal.booked": "Ocupado", "cal.stay": "Sua estadia",
         "cal.pickIn": "Toque no dia de chegada.",
         "cal.pickOut": "Chegada {in}. Agora toque no dia de saída (mínimo 2 noites).",
@@ -1193,7 +1195,7 @@
         "form.title": "Booking request",
         "form.text": "Pick your dates, fill in your details and send the request via WhatsApp. We will confirm your booking shortly.",
         "rules.nights": "Minimum stay: 2 nights", "rules.guests": "Up to 2 guests",
-        "cal.step": "1. Pick your dates", "cal.prev": "Previous month", "cal.next": "Next month",
+        "cal.step": "1. Pick your dates", "cal.help": "Tap your check-in day, then your check-out day.", "cal.prev": "Previous month", "cal.next": "Next month",
         "cal.free": "Available", "cal.booked": "Booked", "cal.stay": "Your stay",
         "cal.pickIn": "Tap your check-in day.",
         "cal.pickOut": "Check-in {in}. Now tap your check-out day (2 nights minimum).",

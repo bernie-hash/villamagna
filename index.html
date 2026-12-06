@@ -614,8 +614,12 @@
       padding: 11px 14px; border: 1.5px solid #d9d3c4; border-radius: 10px; background: var(--cream);
       font-weight: 700; font-size: 1rem; color: var(--pine-dark); transition: border-color 0.2s ease, background 0.2s ease;
     }
-    .guests input { accent-color: var(--pine); }
-    .guests label:has(input:checked) { border-color: var(--pine); background: #e3ede6; }
+    .field .guests input { position: absolute; opacity: 0; width: 1px; height: 1px; padding: 0; margin: 0; border: 0; pointer-events: none; }
+    .guests label { position: relative; user-select: none; }
+    .guests label:hover { border-color: var(--pine); }
+    .guests label:has(input:checked) { color: var(--white); }
+    .guests label:has(input:checked)::before { content: "✓"; font-weight: 800; }
+    .guests label:has(input:checked) { border-color: var(--pine); background: var(--pine); }
     .guests label:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(47, 74, 58, 0.25); }
     .form-status a { color: inherit; font-weight: 700; }
     .btn-wa svg { width: 20px; height: 20px; flex-shrink: 0; }
@@ -948,8 +952,8 @@
                   <div class="field full">
                     <span class="field-label" id="guestsLabel" data-i18n="form.guests">Personas</span>
                     <div class="guests" role="radiogroup" aria-labelledby="guestsLabel">
-                      <label><input type="radio" name="personas" value="1"> 1</label>
-                      <label><input type="radio" name="personas" value="2" checked> 2</label>
+                      <label><input type="radio" name="personas" value="1"><span data-i18n="form.g1">1 persona</span></label>
+                      <label><input type="radio" name="personas" value="2" checked><span data-i18n="form.g2">2 personas</span></label>
                     </div>
                   </div>
                 </div>
@@ -1101,7 +1105,7 @@
         "cal.loading": "Cargando disponibilidad…",
         "cal.error": "No pudimos cargar la disponibilidad. Podés enviar la solicitud igual y te confirmamos las fechas.",
         "form.step2": "2. Tus datos", "form.name": "Nombre y apellido", "form.phone": "Teléfono",
-        "form.phonePh": "Ej.: +54 9 261 123 4567", "form.guests": "Personas",
+        "form.phonePh": "Ej.: +54 9 261 123 4567", "form.guests": "Personas", "form.g1": "1 persona", "form.g2": "2 personas",
         "form.note": "Al enviar se abre WhatsApp con tu solicitud lista para mandar.",
         "form.send": "Enviar solicitud por WhatsApp",
         "form.invalid": "Revisá los campos marcados en rojo.",
@@ -1150,7 +1154,7 @@
         "cal.loading": "Carregando disponibilidade…",
         "cal.error": "Não foi possível carregar a disponibilidade. Você pode enviar a solicitação mesmo assim e confirmaremos as datas.",
         "form.step2": "2. Seus dados", "form.name": "Nome e sobrenome", "form.phone": "Telefone",
-        "form.phonePh": "Ex.: +55 11 91234 5678", "form.guests": "Pessoas",
+        "form.phonePh": "Ex.: +55 11 91234 5678", "form.guests": "Pessoas", "form.g1": "1 pessoa", "form.g2": "2 pessoas",
         "form.note": "Ao enviar, o WhatsApp abre com sua solicitação pronta para mandar.",
         "form.send": "Enviar solicitação pelo WhatsApp",
         "form.invalid": "Verifique os campos marcados em vermelho.",
@@ -1199,7 +1203,7 @@
         "cal.loading": "Loading availability…",
         "cal.error": "We could not load availability. You can still send your request and we will confirm the dates.",
         "form.step2": "2. Your details", "form.name": "Full name", "form.phone": "Phone",
-        "form.phonePh": "E.g. +1 555 123 4567", "form.guests": "Guests",
+        "form.phonePh": "E.g. +1 555 123 4567", "form.guests": "Guests", "form.g1": "1 guest", "form.g2": "2 guests",
         "form.note": "Sending opens WhatsApp with your request ready to go.",
         "form.send": "Send request via WhatsApp",
         "form.invalid": "Please check the fields marked in red.",

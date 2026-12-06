@@ -3,27 +3,35 @@
  *
  * Este script vive dentro de la planilla "VillaMagna - Solicitudes" (Extensiones > Apps Script)
  * y se publica como aplicación web. La web lo usa de dos formas:
- *   - GET  ?action=availability  devuelve las noches ocupadas según el calendario de Airbnb.
+ *   - GET  ?action=availability  devuelve las noches ocupadas de cada propiedad según Airbnb.
  *   - POST (texto JSON)          agrega una fila con la solicitud a la hoja "Solicitudes".
  *
  * Configuración: Configuración del proyecto (engranaje) > Propiedades del script >
- *   AIRBNB_ICAL_URL = link de "Exportar calendario" de Airbnb.
- * El link queda guardado acá, nunca en el código público de la web.
+ *   AIRBNB_ICAL_REGINA = link de "Exportar calendario" del anuncio de Regina.
+ *   AIRBNB_ICAL_GIULIA = link de "Exportar calendario" del anuncio de Giulia.
+ * Los links quedan guardados acá, nunca en el código público de la web.
  */
 
 var SHEET_NAME = 'Solicitudes';
 var CACHE_SECONDS = 600; // 10 minutos: Airbnb se consulta como mucho 6 veces por hora
 var TIMEZONE = 'America/Argentina/Mendoza';
-var HEADERS = ['Recibida', 'Nombre', 'Teléfono', 'Personas', 'Llegada', 'Salida', 'Noches', 'Idioma'];
+var HEADERS = ['Recibida', 'Propiedad', 'Nombre', 'Personas', 'Llegada', 'Salida', 'Noches', 'Idioma'];
+// Propiedad de la web -> nombre de la propiedad del script que guarda su link de Airbnb
+var PROPERTIES = { regina: 'AIRBNB_ICAL_REGINA', giulia: 'AIRBNB_ICAL_GIULIA' };
 
 function doGet(e) {
   var action = (e && e.parameter && e.parameter.action) || 'availability';
   if (action !== 'availability') return json_({ error: 'Acción desconocida' });
-  try {
-    return json_({ booked: getBookedRanges_() });
-  } catch (err) {
-    return json_({ error: String(err) });
-  }
+  // Cada propiedad por separado: si un calendario falla, el otro se sigue mostrando
+  var properties = {}, errors = {};
+  Object.keys(PROPERTIES).forEach(function (key) {
+    try {
+      properties[key] = getBookedRanges_(key);
+    } catch (err) {
+      errors[key] = String(err);
+    }
+  });
+  return json_({ properties: properties, errors: errors });
 }
 
 function doPost(e) {
@@ -38,8 +46,8 @@ function doPost(e) {
   try {
     getSheet_().appendRow([
       new Date(),
+      text_(data.propiedad),
       text_(data.nombre),
-      text_(data.telefono),
       number_(data.personas),
       date_(data.llegada),
       date_(data.salida),
@@ -53,18 +61,18 @@ function doPost(e) {
 }
 
 /** Rangos ocupados como [llegada, salida) en formato AAAA-MM-DD. La salida no cuenta como noche. */
-function getBookedRanges_() {
+function getBookedRanges_(key) {
   var cache = CacheService.getScriptCache();
-  var cached = cache.get('booked');
+  var cached = cache.get('booked-' + key);
   if (cached) return JSON.parse(cached);
 
-  var url = PropertiesService.getScriptProperties().getProperty('AIRBNB_ICAL_URL');
-  if (!url) throw new Error('Falta la propiedad AIRBNB_ICAL_URL');
+  var url = PropertiesService.getScriptProperties().getProperty(PROPERTIES[key]);
+  if (!url) throw new Error('Falta la propiedad ' + PROPERTIES[key]);
   var res = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
   if (res.getResponseCode() !== 200) throw new Error('Airbnb respondió ' + res.getResponseCode());
 
   var ranges = parseIcal_(res.getContentText());
-  cache.put('booked', JSON.stringify(ranges), CACHE_SECONDS);
+  cache.put('booked-' + key, JSON.stringify(ranges), CACHE_SECONDS);
   return ranges;
 }
 
@@ -116,8 +124,14 @@ function json_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
 }
 
-/** Prueba manual desde el editor: muestra en el registro las noches ocupadas que lee de Airbnb. */
+/** Prueba manual desde el editor: muestra en el registro las noches ocupadas de cada propiedad. */
 function probarDisponibilidad() {
-  CacheService.getScriptCache().remove('booked');
-  Logger.log(JSON.stringify(getBookedRanges_(), null, 1));
+  Object.keys(PROPERTIES).forEach(function (key) {
+    CacheService.getScriptCache().remove('booked-' + key);
+    try {
+      Logger.log(key + ': ' + JSON.stringify(getBookedRanges_(key)));
+    } catch (err) {
+      Logger.log(key + ': ERROR ' + err);
+    }
+  });
 }

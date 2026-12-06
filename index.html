@@ -565,6 +565,25 @@
       font-family: var(--font-title, inherit); font-weight: 600; font-size: 1.1rem;
       color: var(--pine-dark); margin-bottom: 14px; padding: 0;
     }
+    .props { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .prop-card {
+      position: relative; display: flex; flex-direction: column; gap: 4px; cursor: pointer;
+      padding: 16px 18px; border: 1.5px solid #d9d3c4; border-radius: 12px; background: var(--cream);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .prop-card:hover { border-color: var(--pine); }
+    .prop-card input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .prop-name { font-family: var(--font-title, inherit); font-size: 1.25rem; font-weight: 600; color: var(--pine-dark); }
+    .prop-sub { font-size: 0.88rem; color: var(--muted); }
+    .prop-card:has(input:checked) { border-color: var(--pine); background: var(--pine); }
+    .prop-card:has(input:checked) .prop-name, .prop-card:has(input:checked) .prop-sub { color: var(--white); }
+    .prop-card:has(input:checked)::after { content: "✓"; position: absolute; top: 12px; right: 16px; color: var(--white); font-weight: 800; }
+    .prop-card:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(47, 74, 58, 0.25); }
+    .cal-months.cal-off { opacity: 0.45; }
+    .guests.many label { flex: 1 1 calc(50% - 8px); }
+    .guests { flex-wrap: wrap; }
+    #submitBtn:disabled { background: #b9b5aa; cursor: not-allowed; opacity: 1; transform: none; filter: none; }
+    @media (max-width: 420px) { .props { grid-template-columns: 1fr; } }
     .step legend + .cal-help { margin: -8px 0 14px; font-size: 0.92rem; color: var(--muted); }
     .cal { display: flex; align-items: flex-start; gap: 10px; }
     .cal-nav {
@@ -917,14 +936,29 @@
             <p data-i18n="form.text">Elegí tus fechas, completá tus datos y enviá la solicitud por WhatsApp.</p>
             <ul class="rules">
               <li data-i18n="rules.nights">Estadía mínima: 2 noches</li>
-              <li data-i18n="rules.guests">Hasta 2 personas</li>
             </ul>
 
             <form id="bookingForm" novalidate>
               <input type="checkbox" name="botcheck" class="honeypot" tabindex="-1" autocomplete="off">
 
               <fieldset class="step">
-                <legend data-i18n="cal.step">1. Elegí tus fechas</legend>
+                <legend data-i18n="prop.step">1. Elegí la propiedad</legend>
+                <div class="props">
+                  <label class="prop-card">
+                    <input type="radio" name="propiedad" value="regina">
+                    <span class="prop-name">Regina</span>
+                    <span class="prop-sub" data-i18n="prop.regina">Casa grande · hasta 4 personas</span>
+                  </label>
+                  <label class="prop-card">
+                    <input type="radio" name="propiedad" value="giulia">
+                    <span class="prop-name">Giulia</span>
+                    <span class="prop-sub" data-i18n="prop.giulia">Cabaña · hasta 2 personas</span>
+                  </label>
+                </div>
+              </fieldset>
+
+              <fieldset class="step">
+                <legend data-i18n="cal.step">2. Elegí tus fechas</legend>
                 <p class="cal-help" data-i18n="cal.help">Tocá el día de llegada y después el de salida.</p>
                 <div class="cal">
                   <button type="button" class="cal-nav" id="calPrev" data-i18n-aria="cal.prev" aria-label="Mes anterior">‹</button>
@@ -941,29 +975,22 @@
               </fieldset>
 
               <fieldset class="step">
-                <legend data-i18n="form.step2">2. Tus datos</legend>
+                <legend data-i18n="form.step2">3. Tus datos</legend>
                 <div class="form-grid">
-                  <div class="field">
+                  <div class="field full">
                     <label for="f-name" data-i18n="form.name">Nombre y apellido</label>
                     <input id="f-name" name="nombre" type="text" autocomplete="name" required>
                   </div>
-                  <div class="field">
-                    <label for="f-phone" data-i18n="form.phone">Teléfono</label>
-                    <input id="f-phone" name="telefono" type="tel" autocomplete="tel" inputmode="tel" required data-i18n-placeholder="form.phonePh" placeholder="Ej.: +54 9 261 123 4567">
-                  </div>
                   <div class="field full">
                     <span class="field-label" id="guestsLabel" data-i18n="form.guests">Personas</span>
-                    <div class="guests" role="radiogroup" aria-labelledby="guestsLabel">
-                      <label><input type="radio" name="personas" value="1"><span data-i18n="form.g1">1 persona</span></label>
-                      <label><input type="radio" name="personas" value="2" checked><span data-i18n="form.g2">2 personas</span></label>
-                    </div>
+                    <div class="guests" id="guests" role="radiogroup" aria-labelledby="guestsLabel"></div>
                   </div>
                 </div>
               </fieldset>
 
               <div class="form-footer">
-                <span class="form-note" data-i18n="form.note">Al enviar se abre WhatsApp con tu solicitud lista para mandar.</span>
-                <button type="submit" class="btn btn-primary btn-wa" id="submitBtn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-i18n="form.send">Enviar solicitud por WhatsApp</span></button>
+                <span class="form-note" id="formNote">Completá la propiedad, las fechas y tu nombre para habilitar el envío.</span>
+                <button type="submit" class="btn btn-primary btn-wa" id="submitBtn" disabled><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3 2.4 1 2.9.8 3.4.7.5-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z"/></svg><span data-i18n="form.send">Enviar solicitud por WhatsApp</span></button>
               </div>
               <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
             </form>
@@ -1037,9 +1064,11 @@
     // Mientras esté vacía, el calendario muestra todas las fechas como disponibles.
     var BOOKING_API_URL = "";
 
-    // Reglas de la casa
-    var MIN_NIGHTS = 2;
-    var MAX_GUESTS = 2;
+    // Propiedades del complejo y sus reglas
+    var PROPERTIES = {
+      regina: { name: "Regina", kind: "casa grande", maxGuests: 4, minNights: 2 },
+      giulia: { name: "Giulia", kind: "cabaña", maxGuests: 2, minNights: 2 }
+    };
     var MONTHS_AHEAD = 12;
 
     // EDITAR: fotos de la galería. Cuando las subas a la carpeta img/, reemplazar por "img/foto1.jpg", etc.
@@ -1095,9 +1124,9 @@
         "book.eyebrow": "Reservas", "book.title": "Reservá tu estadía",
         "book.text": "Pedí tu reserva directa desde acá o reservá por Airbnb.",
         "form.title": "Solicitud de reserva",
-        "form.text": "Elegí tus fechas, completá tus datos y enviá la solicitud por WhatsApp. Te confirmamos la reserva a la brevedad.",
-        "rules.nights": "Estadía mínima: 2 noches", "rules.guests": "Hasta 2 personas",
-        "cal.step": "1. Elegí tus fechas", "cal.help": "Tocá el día de llegada y después el de salida.", "cal.prev": "Mes anterior", "cal.next": "Mes siguiente",
+        "form.text": "Elegí la propiedad y tus fechas, completá tu nombre y enviá la solicitud por WhatsApp. Te confirmamos la reserva a la brevedad.",
+        "rules.nights": "Estadía mínima: 2 noches",
+        "prop.step": "1. Elegí la propiedad", "prop.regina": "Casa grande · hasta 4 personas", "prop.giulia": "Cabaña · hasta 2 personas", "cal.noProp": "Primero elegí la propiedad para ver sus fechas disponibles.", "cal.step": "2. Elegí tus fechas", "cal.help": "Tocá el día de llegada y después el de salida.", "cal.prev": "Mes anterior", "cal.next": "Mes siguiente",
         "cal.free": "Disponible", "cal.booked": "Ocupado", "cal.stay": "Tu estadía",
         "cal.pickIn": "Tocá el día de llegada.",
         "cal.pickOut": "Llegada {in}. Ahora tocá el día de salida (mínimo 2 noches).",
@@ -1106,8 +1135,7 @@
         "cal.overlap": "Esas fechas incluyen noches ocupadas. Elegí otra llegada.",
         "cal.loading": "Cargando disponibilidad…",
         "cal.error": "No pudimos cargar la disponibilidad. Podés enviar la solicitud igual y te confirmamos las fechas.",
-        "form.step2": "2. Tus datos", "form.name": "Nombre y apellido", "form.phone": "Teléfono",
-        "form.phonePh": "Ej.: +54 9 261 123 4567", "form.guests": "Personas", "form.g1": "1 persona", "form.g2": "2 personas",
+        "form.step2": "3. Tus datos", "form.name": "Nombre y apellido",  "form.guests": "Personas", "form.g1": "1 persona", "form.gN": "{n} personas", "form.need": "Completá la propiedad, las fechas y tu nombre para habilitar el envío.",
         "form.note": "Al enviar se abre WhatsApp con tu solicitud lista para mandar.",
         "form.send": "Enviar solicitud por WhatsApp",
         "form.invalid": "Revisá los campos marcados en rojo.",
@@ -1144,9 +1172,9 @@
         "book.eyebrow": "Reservas", "book.title": "Reserve sua estadia",
         "book.text": "Solicite sua reserva direta aqui ou reserve pelo Airbnb.",
         "form.title": "Solicitação de reserva",
-        "form.text": "Escolha suas datas, preencha seus dados e envie a solicitação pelo WhatsApp. Confirmaremos a reserva em breve.",
-        "rules.nights": "Estadia mínima: 2 noites", "rules.guests": "Até 2 pessoas",
-        "cal.step": "1. Escolha suas datas", "cal.help": "Toque no dia de chegada e depois no de saída.", "cal.prev": "Mês anterior", "cal.next": "Próximo mês",
+        "form.text": "Escolha a propriedade e as datas, informe seu nome e envie a solicitação pelo WhatsApp. Confirmaremos a reserva em breve.",
+        "rules.nights": "Estadia mínima: 2 noites",
+        "prop.step": "1. Escolha a propriedade", "prop.regina": "Casa grande · até 4 pessoas", "prop.giulia": "Chalé · até 2 pessoas", "cal.noProp": "Primeiro escolha a propriedade para ver as datas disponíveis.", "cal.step": "2. Escolha suas datas", "cal.help": "Toque no dia de chegada e depois no de saída.", "cal.prev": "Mês anterior", "cal.next": "Próximo mês",
         "cal.free": "Disponível", "cal.booked": "Ocupado", "cal.stay": "Sua estadia",
         "cal.pickIn": "Toque no dia de chegada.",
         "cal.pickOut": "Chegada {in}. Agora toque no dia de saída (mínimo 2 noites).",
@@ -1155,8 +1183,7 @@
         "cal.overlap": "Essas datas incluem noites ocupadas. Escolha outra chegada.",
         "cal.loading": "Carregando disponibilidade…",
         "cal.error": "Não foi possível carregar a disponibilidade. Você pode enviar a solicitação mesmo assim e confirmaremos as datas.",
-        "form.step2": "2. Seus dados", "form.name": "Nome e sobrenome", "form.phone": "Telefone",
-        "form.phonePh": "Ex.: +55 11 91234 5678", "form.guests": "Pessoas", "form.g1": "1 pessoa", "form.g2": "2 pessoas",
+        "form.step2": "3. Seus dados", "form.name": "Nome e sobrenome",  "form.guests": "Pessoas", "form.g1": "1 pessoa", "form.gN": "{n} pessoas", "form.need": "Escolha a propriedade, as datas e informe seu nome para habilitar o envio.",
         "form.note": "Ao enviar, o WhatsApp abre com sua solicitação pronta para mandar.",
         "form.send": "Enviar solicitação pelo WhatsApp",
         "form.invalid": "Verifique os campos marcados em vermelho.",
@@ -1193,9 +1220,9 @@
         "book.eyebrow": "Book", "book.title": "Book your stay",
         "book.text": "Request a direct booking here or book on Airbnb.",
         "form.title": "Booking request",
-        "form.text": "Pick your dates, fill in your details and send the request via WhatsApp. We will confirm your booking shortly.",
-        "rules.nights": "Minimum stay: 2 nights", "rules.guests": "Up to 2 guests",
-        "cal.step": "1. Pick your dates", "cal.help": "Tap your check-in day, then your check-out day.", "cal.prev": "Previous month", "cal.next": "Next month",
+        "form.text": "Choose the property and your dates, enter your name and send the request via WhatsApp. We will confirm your booking shortly.",
+        "rules.nights": "Minimum stay: 2 nights",
+        "prop.step": "1. Choose the property", "prop.regina": "Main house · up to 4 guests", "prop.giulia": "Cabin · up to 2 guests", "cal.noProp": "Choose a property first to see its available dates.", "cal.step": "2. Pick your dates", "cal.help": "Tap your check-in day, then your check-out day.", "cal.prev": "Previous month", "cal.next": "Next month",
         "cal.free": "Available", "cal.booked": "Booked", "cal.stay": "Your stay",
         "cal.pickIn": "Tap your check-in day.",
         "cal.pickOut": "Check-in {in}. Now tap your check-out day (2 nights minimum).",
@@ -1204,8 +1231,7 @@
         "cal.overlap": "Those dates include booked nights. Pick another check-in.",
         "cal.loading": "Loading availability…",
         "cal.error": "We could not load availability. You can still send your request and we will confirm the dates.",
-        "form.step2": "2. Your details", "form.name": "Full name", "form.phone": "Phone",
-        "form.phonePh": "E.g. +1 555 123 4567", "form.guests": "Guests", "form.g1": "1 guest", "form.g2": "2 guests",
+        "form.step2": "3. Your details", "form.name": "Full name",  "form.guests": "Guests", "form.g1": "1 guest", "form.gN": "{n} guests", "form.need": "Choose the property, your dates and enter your name to enable sending.",
         "form.note": "Sending opens WhatsApp with your request ready to go.",
         "form.send": "Send request via WhatsApp",
         "form.invalid": "Please check the fields marked in red.",
@@ -1369,6 +1395,10 @@
       var nextBtn = document.getElementById("calNext");
       var summaryEl = document.getElementById("calSummary");
       var noteEl = document.getElementById("calNote");
+      var guestsEl = document.getElementById("guests");
+      var nameEl = document.getElementById("f-name");
+      var submitBtn = document.getElementById("submitBtn");
+      var formNote = document.getElementById("formNote");
 
       // Fechas como texto "AAAA-MM-DD" para evitar problemas de zona horaria
       function pad(n) { return (n < 10 ? "0" : "") + n; }
@@ -1379,25 +1409,29 @@
       var now = new Date();
       var TODAY = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
 
-      var booked = {};          // noches ocupadas: { "2026-12-20": true, ... }
+      var property = null;      // "regina" | "giulia"
+      var bookedBy = {};        // noches ocupadas por propiedad: { regina: { "2026-12-20": true }, ... }
+      var availState = {};      // estado de la disponibilidad por propiedad: loading | ready | error
       var checkIn = null, checkOut = null, hoverDay = null;
       var monthOffset = 0;      // primer mes visible, contado desde el mes actual
-      var calState = "loading"; // loading | ready | error
       var notice = "";          // aviso puntual (estadía corta, noches ocupadas)
 
-      function isBooked(iso) { return !!booked[iso]; }
+      function prop() { return property ? PROPERTIES[property] : null; }
+      function minNights() { return prop() ? prop().minNights : 2; }
+      function booked() { return (property && bookedBy[property]) || {}; }
+      function isBooked(iso) { return !!booked()[iso]; }
       // Primera noche ocupada a partir de una fecha (límite para la salida)
       function nextBookedAfter(iso) {
-        for (var i = 0; i < 400; i++) { var d = addDays(iso, i); if (booked[d]) return d; }
+        var b = booked();
+        for (var i = 0; i < 400; i++) { var d = addDays(iso, i); if (b[d]) return d; }
         return null;
       }
       function rangeIsFree(a, b) {
-        for (var d = a; d < b; d = addDays(d, 1)) if (booked[d]) return false;
+        for (var d = a; d < b; d = addDays(d, 1)) if (isBooked(d)) return false;
         return true;
       }
       function lastSelectable() {
-        var d = new Date(Date.UTC(now.getFullYear(), now.getMonth() + MONTHS_AHEAD + 1, 0));
-        return toIso(d);
+        return toIso(new Date(Date.UTC(now.getFullYear(), now.getMonth() + MONTHS_AHEAD + 1, 0)));
       }
 
       function formatDay(iso, opts) {
@@ -1412,6 +1446,7 @@
         var cols = visibleMonths();
         monthOffset = Math.max(0, Math.min(monthOffset, MONTHS_AHEAD + 1 - cols));
         monthsEl.style.setProperty("--cal-cols", cols);
+        monthsEl.classList.toggle("cal-off", !property);
         monthsEl.innerHTML = "";
         var limitOut = checkIn && !checkOut ? nextBookedAfter(checkIn) : null;
         var maxDay = lastSelectable();
@@ -1445,7 +1480,7 @@
             b.textContent = day;
             b.dataset.date = iso;
             var label = formatDay(iso, { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-            var disabled = iso < TODAY || iso > maxDay;
+            var disabled = !property || iso < TODAY || iso > maxDay;
 
             if (isBooked(iso)) {
               b.classList.add("booked");
@@ -1455,7 +1490,7 @@
             }
             if (checkIn && !checkOut) {
               if (limitOut && iso > limitOut) disabled = true;
-              if (iso > checkIn && nightsBetween(checkIn, iso) < MIN_NIGHTS) b.classList.add("too-short");
+              if (iso > checkIn && nightsBetween(checkIn, iso) < minNights()) b.classList.add("too-short");
             }
             if (iso === TODAY) b.classList.add("today");
             if (iso === checkIn) b.classList.add("start");
@@ -1479,14 +1514,17 @@
 
       function renderSummary() {
         summaryEl.classList.remove("warn", "done");
-        if (notice) { summaryEl.textContent = notice; summaryEl.classList.add("warn"); }
+        if (!property) summaryEl.textContent = t("cal.noProp");
+        else if (notice) { summaryEl.textContent = notice; summaryEl.classList.add("warn"); }
         else if (checkIn && checkOut) {
           summaryEl.textContent = t("cal.summary", { "in": shortDate(checkIn), out: shortDate(checkOut), n: nightsBetween(checkIn, checkOut) });
           summaryEl.classList.add("done");
         }
         else if (checkIn) summaryEl.textContent = t("cal.pickOut", { "in": shortDate(checkIn) });
         else summaryEl.textContent = t("cal.pickIn");
-        noteEl.textContent = calState === "loading" ? t("cal.loading") : calState === "error" ? t("cal.error") : "";
+        var st = property ? availState[property] : "";
+        noteEl.textContent = st === "loading" ? t("cal.loading") : st === "error" ? t("cal.error") : "";
+        updateSubmit();
       }
 
       function pickDay(iso) {
@@ -1494,7 +1532,7 @@
         if (!checkIn || checkOut || iso <= checkIn) {
           if (isBooked(iso)) return;
           checkIn = iso; checkOut = null;
-        } else if (nightsBetween(checkIn, iso) < MIN_NIGHTS) {
+        } else if (nightsBetween(checkIn, iso) < minNights()) {
           notice = t("cal.min");
         } else if (!rangeIsFree(checkIn, iso)) {
           notice = t("cal.overlap");
@@ -1523,33 +1561,86 @@
       prevBtn.addEventListener("click", function () { monthOffset--; renderCalendar(); });
       nextBtn.addEventListener("click", function () { monthOffset++; renderCalendar(); });
       window.matchMedia("(min-width: 760px)").addEventListener("change", renderCalendar);
-      document.addEventListener("vm:lang", renderCalendar);
 
-      // Disponibilidad desde el calendario de Airbnb (a través de Google Apps Script)
-      function setBooked(ranges) {
-        booked = {};
-        (ranges || []).forEach(function (r) {
-          for (var d = r[0]; d < r[1]; d = addDays(d, 1)) booked[d] = true;
-        });
-        if (checkIn && (isBooked(checkIn) || (checkOut && !rangeIsFree(checkIn, checkOut)))) { checkIn = checkOut = null; }
+      /* ---------- Personas según la propiedad ---------- */
+      function renderGuests() {
+        var max = prop() ? prop().maxGuests : 2;
+        var checked = form.querySelector('input[name="personas"]:checked');
+        var current = checked ? +checked.value : 2;
+        if (current > max) current = max;
+        guestsEl.innerHTML = "";
+        guestsEl.classList.toggle("many", max > 2);
+        for (var n = 1; n <= max; n++) {
+          var l = document.createElement("label");
+          var input = document.createElement("input");
+          input.type = "radio"; input.name = "personas"; input.value = n;
+          input.checked = n === current;
+          var span = document.createElement("span");
+          span.textContent = n === 1 ? t("form.g1") : t("form.gN", { n: n });
+          l.appendChild(input); l.appendChild(span);
+          guestsEl.appendChild(l);
+        }
       }
+
+      /* ---------- Propiedad ---------- */
+      form.querySelectorAll('input[name="propiedad"]').forEach(function (r) {
+        r.addEventListener("change", function () {
+          property = r.value;
+          notice = "";
+          // Si las fechas elegidas no están libres en la otra propiedad, se empieza de nuevo
+          if (checkIn && (isBooked(checkIn) || (checkOut && !rangeIsFree(checkIn, checkOut)))) checkIn = checkOut = null;
+          if (checkIn && !checkOut) checkIn = null;
+          renderGuests();
+          renderCalendar();
+        });
+      });
+
+      document.addEventListener("vm:lang", function () { renderGuests(); renderCalendar(); });
+
+      // Disponibilidad desde los calendarios de Airbnb (a través de Google Apps Script)
+      function toNights(ranges) {
+        var out = {};
+        (ranges || []).forEach(function (r) {
+          for (var d = r[0]; d < r[1]; d = addDays(d, 1)) out[d] = true;
+        });
+        return out;
+      }
+      function loadAvailability(map) {
+        Object.keys(PROPERTIES).forEach(function (key) {
+          if (Array.isArray(map[key])) { bookedBy[key] = toNights(map[key]); availState[key] = "ready"; }
+          else { bookedBy[key] = {}; availState[key] = "error"; }
+        });
+        if (property && checkIn && (isBooked(checkIn) || (checkOut && !rangeIsFree(checkIn, checkOut)))) checkIn = checkOut = null;
+      }
+      Object.keys(PROPERTIES).forEach(function (key) { bookedBy[key] = {}; availState[key] = "ready"; });
       if (window.VM_DEMO_BOOKED) {
-        setBooked(window.VM_DEMO_BOOKED);
-        calState = "ready";
+        loadAvailability(window.VM_DEMO_BOOKED);
       } else if (BOOKING_API_URL) {
+        Object.keys(PROPERTIES).forEach(function (key) { availState[key] = "loading"; });
         fetch(BOOKING_API_URL + "?action=availability")
           .then(function (r) { return r.json(); })
           .then(function (res) {
-            if (!res || !Array.isArray(res.booked)) throw new Error("sin datos");
-            setBooked(res.booked);
-            calState = "ready";
+            if (!res || !res.properties) throw new Error("sin datos");
+            loadAvailability(res.properties);
           })
-          .catch(function () { calState = "error"; })
+          .catch(function () { loadAvailability({}); })
           .then(renderCalendar);
-      } else {
-        calState = "ready";
       }
+      renderGuests();
       renderCalendar();
+
+      /* ---------- Botón de envío: se habilita con el formulario completo ---------- */
+      function isComplete() {
+        return !!(property && checkIn && checkOut && nameEl.value.trim().length >= 3 &&
+          form.querySelector('input[name="personas"]:checked'));
+      }
+      function updateSubmit() {
+        var ready = isComplete();
+        submitBtn.disabled = !ready;
+        formNote.textContent = ready ? t("form.note") : t("form.need");
+      }
+      nameEl.addEventListener("input", updateSubmit);
+      document.addEventListener("vm:lang", updateSubmit);
 
       /* ---------- Envío por WhatsApp ---------- */
       function showStatus(type, html) {
@@ -1564,30 +1655,14 @@
       form.addEventListener("submit", function (e) {
         e.preventDefault();
         if (form.botcheck.checked) return; // robot
+        if (!isComplete()) { updateSubmit(); return; }
 
-        var ok = true;
-        var name = form.nombre, phone = form.telefono;
-        var nameBad = name.value.trim().length < 3;
-        var phoneBad = phone.value.replace(/\D/g, "").length < 8;
-        name.classList.toggle("invalid", nameBad);
-        phone.classList.toggle("invalid", phoneBad);
-        if (nameBad || phoneBad) ok = false;
-
-        if (!checkIn || !checkOut) {
-          notice = "";
-          renderSummary();
-          summaryEl.classList.add("warn");
-          summaryEl.textContent = t("form.noDates");
-          summaryEl.scrollIntoView({ behavior: "smooth", block: "center" });
-          return;
-        }
-        if (!ok) { showStatus("error", t("form.invalid")); return; }
-
-        var guests = Math.min(MAX_GUESTS, parseInt(form.personas.value, 10) || 1);
+        var p = prop();
+        var guests = Math.min(p.maxGuests, parseInt(form.querySelector('input[name="personas"]:checked').value, 10) || 1);
         var nights = nightsBetween(checkIn, checkOut);
         var data = {
-          nombre: name.value.trim(),
-          telefono: phone.value.trim(),
+          propiedad: p.name,
+          nombre: nameEl.value.trim(),
           personas: guests,
           llegada: checkIn,
           salida: checkOut,
@@ -1599,8 +1674,8 @@
         var text = [
           "*Solicitud de reserva - VillaMagna*",
           "",
+          "Propiedad: " + p.name + " (" + p.kind + ")",
           "Nombre: " + data.nombre,
-          "Teléfono: " + data.telefono,
           "Personas: " + data.personas,
           "Llegada: " + esDate(checkIn),
           "Salida: " + esDate(checkOut),
@@ -1617,8 +1692,8 @@
 
         // Medición
         window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({ event: "solicitud_reserva", noches: nights, personas: guests, llegada: checkIn });
-        if (window.gtag) gtag("event", "generate_lead", { form: "reserva_whatsapp", nights: nights, guests: guests });
+        window.dataLayer.push({ event: "solicitud_reserva", propiedad: property, noches: nights, personas: guests, llegada: checkIn });
+        if (window.gtag) gtag("event", "generate_lead", { form: "reserva_whatsapp", property: property, nights: nights, guests: guests });
 
         var win = window.open(waUrl, "_blank");
         if (win) { try { win.opener = null; } catch (err) {} }

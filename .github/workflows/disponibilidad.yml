@@ -1,0 +1,41 @@
+name: Actualizar disponibilidad
+
+# Cada hora lee los calendarios de Airbnb y actualiza data/disponibilidad.json.
+# También se puede correr a mano: Actions > Actualizar disponibilidad > Run workflow.
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: disponibilidad
+  cancel-in-progress: false
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Leer calendarios de Airbnb
+        env:
+          AIRBNB_ICAL_REGINA: ${{ secrets.AIRBNB_ICAL_REGINA }}
+          AIRBNB_ICAL_GIULIA: ${{ secrets.AIRBNB_ICAL_GIULIA }}
+        run: node scripts/actualizar-disponibilidad.mjs
+
+      - name: Guardar cambios
+        run: |
+          if [ -n "$(git status --porcelain data)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/disponibilidad.json
+            git commit -m "Actualizar disponibilidad desde Airbnb"
+            git push
+          fi

@@ -1067,10 +1067,9 @@
     // EDITAR: número de WhatsApp que recibe las solicitudes (solo dígitos, con 549 + característica para celulares de Argentina).
     var WHATSAPP_NUMBER = "5492615711042";
 
-    // EDITAR: URL de la aplicación web de Google Apps Script (ver apps-script/README.md).
-    // Lee el calendario de Airbnb y guarda cada solicitud en la planilla.
-    // Mientras esté vacía, el calendario muestra todas las fechas como disponibles.
-    var BOOKING_API_URL = "";
+    // Noches ocupadas de cada propiedad. Lo actualiza cada hora la automatización de GitHub
+    // (.github/workflows/disponibilidad.yml) leyendo los calendarios de Airbnb. Ver README.md.
+    var AVAILABILITY_URL = "data/disponibilidad.json";
 
     // Propiedades del complejo y sus reglas
     var PROPERTIES = {
@@ -1623,9 +1622,9 @@
       Object.keys(PROPERTIES).forEach(function (key) { bookedBy[key] = {}; availState[key] = "ready"; });
       if (window.VM_DEMO_BOOKED) {
         loadAvailability(window.VM_DEMO_BOOKED);
-      } else if (BOOKING_API_URL) {
+      } else if (AVAILABILITY_URL) {
         Object.keys(PROPERTIES).forEach(function (key) { availState[key] = "loading"; });
-        fetch(BOOKING_API_URL + "?action=availability")
+        fetch(AVAILABILITY_URL + "?v=" + Date.now(), { cache: "no-store" })
           .then(function (r) { return r.json(); })
           .then(function (res) {
             if (!res || !res.properties) throw new Error("sin datos");
@@ -1692,11 +1691,6 @@
           "_Enviado desde la web (idioma: " + data.idioma + ")_"
         ].join("\n");
         var waUrl = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text);
-
-        // Registro en la planilla (no frena el envío si falla)
-        if (BOOKING_API_URL && navigator.sendBeacon) {
-          try { navigator.sendBeacon(BOOKING_API_URL, new Blob([JSON.stringify(data)], { type: "text/plain" })); } catch (err) {}
-        }
 
         // Medición
         window.dataLayer = window.dataLayer || [];

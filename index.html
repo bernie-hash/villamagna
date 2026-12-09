@@ -553,7 +553,7 @@
     .airbnb .platform-logo { color: #ff385c; }
 
     /* ---------- Sistema de reservas ---------- */
-    .platforms { max-width: 520px; width: 100%; margin: 0 auto; }
+    .platforms { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); width: 100%; }
     .rules { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 24px; }
     .rules li {
       font-size: 0.85rem; font-weight: 700; color: var(--pine-dark);
@@ -1002,7 +1002,14 @@
               <span class="platform-logo">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17c-1.5-2-4-5.5-4-8a4 4 0 0 1 8 0c0 2.5-2.5 6-4 8z"/><path d="M12 17c2 2.5 5 4 6.5 2.5S19 14 16 8"/><path d="M12 17c-2 2.5-5 4-6.5 2.5S5 14 8 8"/></svg>
               </span>
-              <span><span data-i18n="plat.airbnb">Reservar en Airbnb</span><small data-i18n="plat.airbnbSub">Disponibilidad al instante</small></span>
+              <span><span data-i18n="plat.regina">Reservar Regina en Airbnb</span><small data-i18n="prop.regina">Casa grande · hasta 4 personas</small></span>
+              <span class="arrow">→</span>
+            </a>
+            <a class="platform airbnb" href="https://www.airbnb.com.ar/rooms/1723997281400229892" target="_blank" rel="noopener">
+              <span class="platform-logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17c-1.5-2-4-5.5-4-8a4 4 0 0 1 8 0c0 2.5-2.5 6-4 8z"/><path d="M12 17c2 2.5 5 4 6.5 2.5S19 14 16 8"/><path d="M12 17c-2 2.5-5 4-6.5 2.5S5 14 8 8"/></svg>
+              </span>
+              <span><span data-i18n="plat.giulia">Reservar Giulia en Airbnb</span><small data-i18n="prop.giulia">Cabaña · hasta 2 personas</small></span>
               <span class="arrow">→</span>
             </a>
           </div>
@@ -1029,7 +1036,8 @@
         <div>
           <h4 data-i18n="foot.book">Reservá también en</h4>
           <ul>
-            <li><a href="https://www.airbnb.com.ar/rooms/1032058978770603242" target="_blank" rel="noopener">Airbnb</a></li>
+            <li><a href="https://www.airbnb.com.ar/rooms/1032058978770603242" target="_blank" rel="noopener">Airbnb · Regina</a></li>
+            <li><a href="https://www.airbnb.com.ar/rooms/1723997281400229892" target="_blank" rel="noopener">Airbnb · Giulia</a></li>
           </ul>
         </div>
       </div>
@@ -1057,7 +1065,7 @@
        ========================================================= */
 
     // EDITAR: número de WhatsApp que recibe las solicitudes (solo dígitos, con 549 + característica para celulares de Argentina).
-    var WHATSAPP_NUMBER = "5492615864000";
+    var WHATSAPP_NUMBER = "5492615711042";
 
     // EDITAR: URL de la aplicación web de Google Apps Script (ver apps-script/README.md).
     // Lee el calendario de Airbnb y guarda cada solicitud en la planilla.
@@ -1142,7 +1150,7 @@
         "form.noDates": "Elegí la llegada y la salida en el calendario.",
         "form.ok": "Se abrió WhatsApp con tu solicitud. Enviala para que podamos confirmarla.",
         "form.okLink": "¿No se abrió? Tocá acá.",
-        "plat.airbnb": "Reservar en Airbnb", "plat.airbnbSub": "Disponibilidad al instante",
+        "plat.regina": "Reservar Regina en Airbnb", "plat.giulia": "Reservar Giulia en Airbnb",
         "foot.text": "Casa de alquiler temporario en Potrerillos, Mendoza, Argentina.",
         "foot.contact": "Contacto", "foot.book": "Reservá también en", "foot.rights": "Todos los derechos reservados"
       },
@@ -1190,7 +1198,7 @@
         "form.noDates": "Escolha a chegada e a saída no calendário.",
         "form.ok": "O WhatsApp foi aberto com sua solicitação. Envie-a para que possamos confirmá-la.",
         "form.okLink": "Não abriu? Toque aqui.",
-        "plat.airbnb": "Reservar no Airbnb", "plat.airbnbSub": "Disponibilidade na hora",
+        "plat.regina": "Reservar a Regina no Airbnb", "plat.giulia": "Reservar a Giulia no Airbnb",
         "foot.text": "Casa de aluguel por temporada em Potrerillos, Mendoza, Argentina.",
         "foot.contact": "Contato", "foot.book": "Reserve também em", "foot.rights": "Todos os direitos reservados"
       },
@@ -1238,7 +1246,7 @@
         "form.noDates": "Pick your check-in and check-out on the calendar.",
         "form.ok": "WhatsApp opened with your request. Send it so we can confirm your booking.",
         "form.okLink": "Didn't open? Tap here.",
-        "plat.airbnb": "Book on Airbnb", "plat.airbnbSub": "Instant availability",
+        "plat.regina": "Book Regina on Airbnb", "plat.giulia": "Book Giulia on Airbnb",
         "foot.text": "Holiday house rental in Potrerillos, Mendoza, Argentina.",
         "foot.contact": "Contact", "foot.book": "Also book on", "foot.rights": "All rights reserved"
       }

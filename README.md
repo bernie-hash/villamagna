@@ -1,6 +1,6 @@
-# VillaMagna Potrerillos
+# Villamagna Potrerillos
 
-Web de VillaMagna (Potrerillos, Mendoza) con dos propiedades: **Regina** (casa grande, hasta 4 personas) y **Giulia** (cabaña, hasta 2 personas). Estadía mínima: 2 noches.
+Web de Villamagna (Potrerillos, Mendoza) con dos propiedades: **Regina** (casa grande, hasta 4 personas) y **Giulia** (cabaña, hasta 2 personas). Estadía mínima: 2 noches.
 
 ## Sistema de reservas
 
@@ -8,7 +8,7 @@ El formulario de la sección Reservas funciona así:
 
 1. La persona elige la propiedad, las fechas en el calendario y la cantidad de personas, y escribe su nombre.
 2. El calendario solo deja elegir noches libres según Airbnb.
-3. Al enviar, se abre WhatsApp con la ficha completa dirigida al número de VillaMagna.
+3. Al enviar, se abre WhatsApp con la ficha completa dirigida al número de Villamagna.
 
 El número de WhatsApp y las reglas de cada propiedad están al principio del `<script>` de `index.html` (`WHATSAPP_NUMBER` y `PROPERTIES`).
 

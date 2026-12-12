@@ -39,7 +39,7 @@ async function main() {
     const url = process.env[envName];
     try {
       if (!url) throw new Error(`falta el secreto ${envName}`);
-      const res = await fetch(url, { headers: { "User-Agent": "VillaMagna-disponibilidad" } });
+      const res = await fetch(url, { headers: { "User-Agent": "Villamagna-disponibilidad" } });
       if (!res.ok) throw new Error(`Airbnb respondió ${res.status}`);
       const text = await res.text();
       if (!text.includes("BEGIN:VCALENDAR")) throw new Error("la respuesta no es un calendario");

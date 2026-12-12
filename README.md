@@ -33,3 +33,9 @@ Si la ejecución aparece en rojo, abrirla: el registro dice qué propiedad fall�
 - La web se actualiza sola, con hasta una hora de demora respecto de Airbnb.
 - Cuando se confirma una reserva que llegó por la web, hay que bloquear esas fechas en el anuncio de Airbnb de esa propiedad.
 - GitHub pausa las automatizaciones programadas si el repositorio pasa 60 días sin cambios. Si pasa, aparece un aviso en la pestaña Actions con un botón para reactivarla.
+
+## SEO
+
+- `robots.txt` permite indexar todo el sitio y avisa dónde está el sitemap.
+- `sitemap.xml` lista la página y sus fotos. Si se agregan o cambian fotos, actualizar las entradas `image:image` y la fecha `lastmod`.
+- La URL canónica es `https://villamagnamza.com/` (etiqueta `canonical` en `index.html`).

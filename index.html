@@ -15,7 +15,7 @@
   <meta property="og:description" content="Viví Potrerillos en VillaMagna. Alquiler de casa en Mendoza con confort, tranquilidad y paisajes inolvidables.">
   <meta property="og:url" content="https://villamagnamza.com.ar/">
   <!-- EDITAR: cuando las fotos estén en la carpeta img/, cambiar por la foto de portada -->
-  <meta property="og:image" content="https://villamagnamza.com.ar/wp-content/uploads/2025/05/DSC_1565-Editar-min-scaled.jpg">
+  <meta property="og:image" content="https://villamagnamza.com.ar/img/portada.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="img/favicon.png">
@@ -30,7 +30,7 @@
     "url": "https://villamagnamza.com.ar/",
     "logo": "https://villamagnamza.com.ar/img/logo-claro.png",
     "email": "villamagna.mza@gmail.com",
-    "image": "https://villamagnamza.com.ar/wp-content/uploads/2025/05/DSC_1565-Editar-min-scaled.jpg",
+    "image": "https://villamagnamza.com.ar/img/portada.jpg",
     "address": { "@type": "PostalAddress", "addressLocality": "Potrerillos", "addressRegion": "Mendoza", "addressCountry": "AR" },
     "geo": { "@type": "GeoCoordinates", "latitude": -32.972547, "longitude": -69.192358 },
     "sameAs": ["https://www.instagram.com/villamagna_mendoza/"]
@@ -248,10 +248,10 @@
       align-items: center;
       color: var(--white);
       background-color: var(--pine-dark);
-      /* EDITAR: foto de portada (luego: url("img/portada.jpg")) */
+      /* EDITAR: foto de portada en img/portada.jpg */
       background-image:
         linear-gradient(180deg, rgba(20, 30, 24, 0.55) 0%, rgba(20, 30, 24, 0.25) 45%, rgba(20, 30, 24, 0.75) 100%),
-        url("https://villamagnamza.com.ar/wp-content/uploads/2025/05/DSC_1565-Editar-min-scaled.jpg");
+        url("img/portada.jpg");
       background-size: cover;
       background-position: center;
     }
@@ -290,72 +290,46 @@
       100% { opacity: 0; transform: translateY(14px); }
     }
 
-    /* ---------- La casa ---------- */
-    .about { padding: 110px 0 90px; }
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1fr;
-      gap: 60px;
-      align-items: center;
+    /* ---------- Regina y Giulia ---------- */
+    .stay { padding: 100px 0; }
+    .stay-alt { background: var(--white); }
+    .stay-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 56px; align-items: start; }
+    .stay-alt .stay-text { order: 2; }
+    .stay-text, .stay-gallery { min-width: 0; }
+    .stay-text h2 { margin-bottom: 6px; }
+    .stay-sub {
+      font-family: var(--font-title, inherit); font-weight: 400; font-style: italic;
+      font-size: clamp(1.1rem, 2vw, 1.35rem); color: var(--terracotta-dark); margin-bottom: 22px;
     }
-    .about-text p { color: var(--muted); font-size: 1.08rem; margin-bottom: 16px; }
-    .about-photo { position: relative; }
-    .about-photo img {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      object-fit: cover;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      background: var(--sand);
+    .stay-text p { color: var(--muted); font-size: 1.06rem; margin-bottom: 14px; max-width: 62ch; }
+    .stay-facts { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 16px; }
+    .stay-facts li {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; border-radius: 999px;
+      background: var(--cream); border: 1px solid #e2dccd; font-weight: 700; font-size: 0.88rem; color: var(--pine-dark);
     }
-    .about-photo .badge {
-      position: absolute;
-      left: -24px;
-      bottom: 30px;
-      background: var(--white);
-      padding: 16px 20px;
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      font-weight: 700;
-      color: var(--pine-dark);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+    .stay-alt .stay-facts li { background: var(--sand); }
+    .stay-facts svg { color: var(--terracotta); flex-shrink: 0; }
+    .stay-badge { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--pine-dark) !important; font-size: 0.95rem !important; }
+    .stay-badge svg { color: var(--terracotta); flex-shrink: 0; }
+    .stay-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    .stay-gallery { position: sticky; top: 100px; }
+    .stay-gallery .gallery-thumbs .swiper-slide-thumb-active { outline-color: var(--pine); }
+    .stay-empty {
+      display: none; aspect-ratio: 4 / 3; border-radius: var(--radius); border: 2px dashed #cfc7b4;
+      background: var(--cream); color: var(--muted); font-weight: 600; text-align: center; padding: 24px;
+      flex-direction: column; align-items: center; justify-content: center; gap: 12px;
     }
-    .badge svg { color: var(--terracotta); flex-shrink: 0; }
+    .stay-empty svg { color: var(--terracotta); }
+    .stay-gallery.is-empty .stay-empty { display: flex; }
+    .stay-gallery.is-empty .swiper { display: none; }
+    @media (max-width: 980px) {
+      .stay-grid { grid-template-columns: 1fr; gap: 36px; }
+      .stay-alt .stay-text { order: 0; }
+      .stay-gallery { position: static; order: -1; }
+    }
+    @media (max-width: 600px) { .stay { padding: 72px 0; } }
 
-    .features {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 22px;
-      margin-top: 80px;
-    }
-    .feature {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 28px 24px;
-      box-shadow: 0 2px 10px rgba(29, 47, 37, 0.06);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-    .feature:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-    .feature-icon {
-      width: 50px;
-      height: 50px;
-      border-radius: 12px;
-      display: grid;
-      place-items: center;
-      background: rgba(47, 74, 58, 0.1);
-      color: var(--pine);
-      margin-bottom: 16px;
-    }
-    .feature h3 { font-size: 1.2rem; color: var(--pine-dark); margin-bottom: 6px; }
-    .feature p { color: var(--muted); font-size: 0.95rem; }
-
-    /* ---------- Galería ---------- */
-    .gallery { padding: 90px 0; background: var(--pine-dark); color: var(--white); }
-    .gallery h2 { color: var(--white); }
-    .gallery .section-head p { color: rgba(255, 255, 255, 0.75); }
-    .gallery .eyebrow { color: var(--sand); }
+    /* ---------- Carruseles de fotos ---------- */
 
     .gallery-main { border-radius: var(--radius); overflow: hidden; }
     .gallery-main .swiper-slide {
@@ -721,10 +695,7 @@
 
     /* ---------- Celular y tablet ---------- */
     @media (max-width: 980px) {
-      .about-grid, .location-grid, .booking-grid { grid-template-columns: 1fr; }
-      .features { grid-template-columns: repeat(2, 1fr); }
-      .about-photo { max-width: 520px; }
-      .about-photo .badge { left: 16px; }
+      .location-grid, .booking-grid { grid-template-columns: 1fr; }
       .footer-grid { grid-template-columns: 1fr 1fr; }
     }
 
@@ -749,7 +720,6 @@
     }
 
     @media (max-width: 600px) {
-      .features { grid-template-columns: 1fr; }
       .form-grid { grid-template-columns: 1fr; }
       .card { padding: 26px 20px; }
       .footer-grid { grid-template-columns: 1fr; }
@@ -778,8 +748,8 @@
       <a href="#inicio" class="brand" aria-label="VillaMagna - Inicio"><img src="img/logo-claro.png" alt="VillaMagna" width="600" height="276"></a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#la-casa" data-i18n="nav.house">La casa</a></li>
-        <li><a href="#galeria" data-i18n="nav.gallery">Galería</a></li>
+        <li><a href="#la-casa" data-i18n="nav.house">La Casa</a></li>
+        <li><a href="#la-cabana" data-i18n="nav.cabin">La Cabaña</a></li>
         <li><a href="#ubicacion" data-i18n="nav.location">Ubicación</a></li>
         <li><a href="#reservas" data-i18n="nav.booking">Reservas</a></li>
       </ul>
@@ -802,11 +772,11 @@
       <div class="container">
         <div class="hero-content">
           <span class="eyebrow" data-i18n="hero.eyebrow">Potrerillos · Mendoza · Argentina</span>
-          <h1 data-i18n-html="hero.title">Tu refugio entre <em>montañas y lago</em></h1>
+          <h1 data-i18n-html="hero.title">VillaMagna, tu refugio entre <em>montañas y lago</em></h1>
           <p data-i18n="hero.text">Bienvenidos a un refugio ideal en Mendoza, rodeado de montañas y lagos, tranquilidad y comodidades pensadas para su descanso.</p>
           <div class="hero-actions">
             <a href="#reservas" class="btn btn-primary" data-i18n="hero.cta1">Consultar disponibilidad</a>
-            <a href="#galeria" class="btn btn-ghost" data-i18n="hero.cta2">Ver fotos</a>
+            <a href="#la-casa" class="btn btn-ghost" data-i18n="hero.cta2">Conocé las casas</a>
           </div>
         </div>
       </div>
@@ -814,78 +784,80 @@
     </section>
 
     <!-- ============ LA CASA ============ -->
-    <section class="about" id="la-casa">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-text reveal">
-            <span class="eyebrow" data-i18n="about.eyebrow">La casa</span>
-            <h2 data-i18n="about.title">Confort y naturaleza en un mismo lugar</h2>
-            <!-- EDITAR: describir la casa (ambientes, capacidad, equipamiento) -->
-            <p data-i18n="about.p1">VillaMagna es una casa pensada para desconectarse: amplios ventanales, vistas a la cordillera y el silencio de la montaña a pocos minutos del dique Potrerillos.</p>
-            <p data-i18n="about.p2">Ideal para descansar en familia o con amigos, disfrutar de actividades al aire libre y volver a un lugar cómodo y cálido al final del día.</p>
-            <a href="#reservas" class="btn btn-primary" style="margin-top:10px" data-i18n="about.cta">Consultar fechas</a>
-          </div>
-          <div class="about-photo reveal">
-            <!-- EDITAR: foto de la casa (luego: img/casa.jpg) -->
-            <img src="https://villamagnamza.com.ar/wp-content/uploads/slider/cache/c8ea0265fa1afc8f096900b910198c3c/DSC_1543-min-scaled.jpg" alt="Casa VillaMagna en Potrerillos" loading="lazy">
-            <div class="badge">
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-              <span data-i18n="about.badge">Vista a la cordillera</span>
-            </div>
+    <!-- ============ REGINA, LA CASA ============ -->
+    <section class="stay " id="la-casa">
+      <div class="container stay-grid">
+        <div class="stay-text reveal">
+          <span class="eyebrow" data-i18n="regina.eyebrow">La Casa</span>
+          <h2 data-i18n="regina.title">Regina, la casa</h2>
+          <h3 class="stay-sub" data-i18n="regina.sub">Una casa de montaña frente al Lago Potrerillos</h3>
+          <!-- EDITAR: textos de presentación (también en los bloques "pt" y "en" del script) -->
+            <p data-i18n="regina.p1">Regina mira al Lago Potrerillos y al Cordón del Plata desde cada ventanal. Es una casa de montaña para quienes quieren el paisaje entero para sí: toda la propiedad es de uso exclusivo, sin espacios compartidos con nadie.</p>
+            <p data-i18n="regina.p2">La suite principal tiene una cama Queen y un balcón privado sobre el lago, con una mesa para desayunar frente al agua. Las cortinas blackout bajan solas cuando querés dormir un rato más. Un segundo balcón se abre hacia el Cordón del Plata, para mirar la cordillera cambiar de color a lo largo del día.</p>
+            <p data-i18n="regina.p3">El living es amplio y luminoso, con un sofá cama para dos y Smart TV. Cuando baja la temperatura, la chimenea a leña hace el resto. En las noches templadas, el fogonero y la parrilla esperan afuera.</p>
+            <p data-i18n="regina.p4">Dos baños completos, cocina equipada con rincón de café, aire acondicionado, calefacción, WiFi Starlink y estacionamiento techado completan la estadía. Se acepta una mascota (consultá las condiciones).</p>
+          <ul class="stay-facts">
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="regina.fact1">Hasta 4 personas</span></li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"/></svg><span data-i18n="regina.fact2">Suite + sofá cama</span></li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6 6.5 3.5a1.5 1.5 0 0 0-1-.5C4.68 3 4 3.68 4 4.5V17a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5H4M7 19v2M17 19v2"/></svg><span data-i18n="regina.fact3">2 baños</span></li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg><span data-i18n="regina.fact4">Mínimo 2 noches</span></li>
+          </ul>
+            <p class="stay-badge"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2z"/></svg><span data-i18n="regina.badge">Entre el 10 % de los mejores alojamientos de Airbnb</span></p>
+          <div class="stay-actions">
+            <a href="#reservas" class="btn btn-primary" data-pick="regina" data-i18n="stay.cta">Ver fechas disponibles</a>
+            <a href="https://www.airbnb.com.ar/rooms/1032058978770603242" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="stay.airbnb">Ver en Airbnb</a>
           </div>
         </div>
-
-        <!-- EDITAR: cambiar por los servicios reales de la casa -->
-        <div class="features">
-          <div class="feature reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
-            </div>
-            <h3 data-i18n="f1.title">Vistas únicas</h3>
-            <p data-i18n="f1.text">Montañas y lago desde la casa, con atardeceres inolvidables.</p>
+        <div class="stay-gallery reveal" data-photos="regina">
+          <div class="swiper gallery-main">
+            <div class="swiper-wrapper"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-pagination"></div>
           </div>
-          <div class="feature reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.5 12 3l9 6.5V20a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M9 21V12h6v9"/></svg>
-            </div>
-            <h3 data-i18n="f2.title">Casa equipada</h3>
-            <p data-i18n="f2.text">Todas las comodidades para una estadía sin preocupaciones.</p>
+          <div class="swiper gallery-thumbs">
+            <div class="swiper-wrapper"></div>
           </div>
-          <div class="feature reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c4-3 7-7 7-11a7 7 0 0 0-14 0c0 4 3 8 7 11z"/><path d="M12 8v6M9 11h6"/></svg>
-            </div>
-            <h3 data-i18n="f3.title">Tranquilidad</h3>
-            <p data-i18n="f3.text">Un entorno natural y silencioso para descansar de verdad.</p>
-          </div>
-          <div class="feature reveal">
-            <div class="feature-icon">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 18c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/><path d="M2 12c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2"/></svg>
-            </div>
-            <h3 data-i18n="f4.title">Aventura cerca</h3>
-            <p data-i18n="f4.text">Rafting, kayak, trekking y cabalgatas a pocos minutos.</p>
+          <div class="stay-empty">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            <span data-i18n="regina.empty">Las fotos están en camino.</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ============ GALERÍA ============ -->
-    <section class="gallery" id="galeria">
-      <div class="container">
-        <div class="section-head reveal">
-          <span class="eyebrow" data-i18n="gallery.eyebrow">Galería</span>
-          <h2 data-i18n="gallery.title">Conocé VillaMagna</h2>
-          <p data-i18n="gallery.text">Deslizá para recorrer la casa y el paisaje. Tocá una foto para verla en grande.</p>
+    <!-- ============ GIULIA, LA CABAÑA ============ -->
+    <section class="stay stay-alt" id="la-cabana">
+      <div class="container stay-grid">
+        <div class="stay-text reveal">
+          <span class="eyebrow" data-i18n="giulia.eyebrow">La Cabaña</span>
+          <h2 data-i18n="giulia.title">Giulia, la cabaña</h2>
+          <h3 class="stay-sub" data-i18n="giulia.sub">Una cabaña para dos en Potrerillos</h3>
+          <!-- EDITAR: textos de presentación (también en los bloques "pt" y "en" del script) -->
+            <p data-i18n="giulia.p1">Muy pronto vas a encontrar acá la presentación completa de Giulia.</p>
+          <ul class="stay-facts">
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span data-i18n="giulia.fact1">Hasta 2 personas</span></li>
+              <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></svg><span data-i18n="giulia.fact2">Mínimo 2 noches</span></li>
+          </ul>
+          <div class="stay-actions">
+            <a href="#reservas" class="btn btn-primary" data-pick="giulia" data-i18n="stay.cta">Ver fechas disponibles</a>
+            <a href="https://www.airbnb.com.ar/rooms/1723997281400229892" class="btn btn-outline" target="_blank" rel="noopener" data-i18n="stay.airbnb">Ver en Airbnb</a>
+          </div>
         </div>
-
-        <div class="swiper gallery-main reveal">
-          <div class="swiper-wrapper" id="galleryMain"></div>
-          <div class="swiper-button-prev"></div>
-          <div class="swiper-button-next"></div>
-          <div class="swiper-pagination"></div>
-        </div>
-        <div class="swiper gallery-thumbs">
-          <div class="swiper-wrapper" id="galleryThumbs"></div>
+        <div class="stay-gallery reveal" data-photos="giulia">
+          <div class="swiper gallery-main">
+            <div class="swiper-wrapper"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-pagination"></div>
+          </div>
+          <div class="swiper gallery-thumbs">
+            <div class="swiper-wrapper"></div>
+          </div>
+          <div class="stay-empty">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>
+            <span data-i18n="giulia.empty">Las fotos están en camino.</span>
+          </div>
         </div>
       </div>
     </section>
@@ -1078,28 +1050,13 @@
     };
     var MONTHS_AHEAD = 12;
 
-    // EDITAR: fotos de la galería. Cuando las subas a la carpeta img/, reemplazar por "img/foto1.jpg", etc.
-    var WP = "https://villamagnamza.com.ar/wp-content/uploads/slider/cache/";
-    var PHOTOS = [
-      WP + "e3751126f5a4c927c4d2944d3b89e3e1/DSC_1568-Editar-scaled.jpg",
-      WP + "3bf151bf284805c77bfdb966ba7687b3/DSC_1565-Editar-min-scaled.jpg",
-      WP + "fbdf234a2e2ea73fbb95440abb88a3d1/DSC_1562-Editar-min-scaled.jpg",
-      WP + "c4670c4a4d9e1d9779c93ced266feadd/DSC_1559-Editar-min-scaled.jpg",
-      WP + "c8ea0265fa1afc8f096900b910198c3c/DSC_1543-min-scaled.jpg",
-      WP + "85862865c03d61398aa3bc04e30320e7/DSC_1455-min-scaled.jpg",
-      WP + "b8697c59c563e2b645f743ae822a42b1/DSC_1391-min-scaled.jpg",
-      WP + "5fdd7d4e0e82b1e17528ae6e8cfe63d3/DSC_1388-HDR-min-scaled.jpg",
-      WP + "c9aeef90ef75dd232446b01ade96b3d5/DSC_1385-min-scaled.jpg",
-      WP + "8fdd9657712e58147fc4da23ed4026e9/DSC_1279-HDR-min-scaled.jpg",
-      WP + "1e1113d571619e5ae158498fa7819c64/DSC_1264-HDR-min-scaled.jpg",
-      WP + "58fb81fb93e9c2c13f5efac9a5a775a8/DSC_1256-min-scaled.jpg",
-      WP + "fd15fd755574aab40ff94db28cdd6859/DSC_1249-HDR-min-scaled.jpg",
-      WP + "646d960ba4eba644a8046e498c7c8b90/DSC_1236-min-scaled.jpg",
-      WP + "3fab46c9fe31c84b8ab79be968abe04e/DSC_1218-min-scaled.jpg",
-      WP + "985a192a418838108e9811782efcdfe9/DSC_1194-HDR-min-scaled.jpg",
-      WP + "63f1c02b4be84e0c39a13fdcaff99f9a/DSC_1175-min-scaled.jpg",
-      WP + "e39f187ed48643d64c4df036969d35c4/DSC_1173-min-scaled.jpg"
-    ];
+    // EDITAR: fotos de cada propiedad, en el orden en que aparecen en su carrusel.
+    // Subir las fotos a img/regina/ e img/giulia/ y listarlas acá, por ejemplo "img/regina/01.jpg".
+    // Mientras una lista esté vacía, su carrusel muestra el aviso "Las fotos están en camino".
+    var PHOTOS = {
+      regina: [],
+      giulia: []
+    };
 
     /* =========================================================
        TEXTOS EN LOS TRES IDIOMAS
@@ -1108,22 +1065,11 @@
       es: {
         "meta.title": "VillaMagna Potrerillos | Casa en Mendoza con vistas únicas",
         "meta.desc": "Viví Potrerillos en VillaMagna. Alquiler de casa en Mendoza con confort, tranquilidad y paisajes inolvidables.",
-        "nav.house": "La casa", "nav.gallery": "Galería", "nav.location": "Ubicación", "nav.booking": "Reservas", "nav.cta": "Reservar",
+        "nav.house": "La Casa", "nav.location": "Ubicación", "nav.booking": "Reservas", "nav.cta": "Reservar",
         "hero.eyebrow": "Potrerillos · Mendoza · Argentina",
-        "hero.title": "Tu refugio entre <em>montañas y lago</em>",
+        "hero.title": "VillaMagna, tu refugio entre <em>montañas y lago</em>",
         "hero.text": "Bienvenidos a un refugio ideal en Mendoza, rodeado de montañas y lagos, tranquilidad y comodidades pensadas para su descanso.",
-        "hero.cta1": "Consultar disponibilidad", "hero.cta2": "Ver fotos",
-        "about.eyebrow": "La casa",
-        "about.title": "Confort y naturaleza en un mismo lugar",
-        "about.p1": "VillaMagna es una casa pensada para desconectarse: amplios ventanales, vistas a la cordillera y el silencio de la montaña a pocos minutos del dique Potrerillos.",
-        "about.p2": "Ideal para descansar en familia o con amigos, disfrutar de actividades al aire libre y volver a un lugar cómodo y cálido al final del día.",
-        "about.cta": "Consultar fechas", "about.badge": "Vista a la cordillera",
-        "f1.title": "Vistas únicas", "f1.text": "Montañas y lago desde la casa, con atardeceres inolvidables.",
-        "f2.title": "Casa equipada", "f2.text": "Todas las comodidades para una estadía sin preocupaciones.",
-        "f3.title": "Tranquilidad", "f3.text": "Un entorno natural y silencioso para descansar de verdad.",
-        "f4.title": "Aventura cerca", "f4.text": "Rafting, kayak, trekking y cabalgatas a pocos minutos.",
-        "gallery.eyebrow": "Galería", "gallery.title": "Conocé VillaMagna",
-        "gallery.text": "Deslizá para recorrer la casa y el paisaje. Tocá una foto para verla en grande.",
+        "hero.cta1": "Consultar disponibilidad", "hero.cta2": "Conocé las casas",
         "loc.eyebrow": "Ubicación", "loc.title": "En el corazón de Potrerillos",
         "loc.text": "A una hora de la ciudad de Mendoza, sobre la ruta a la cordillera, rodeados de montañas y a minutos del lago.",
         "loc.l1": "Dique Potrerillos a pocos minutos", "loc.l2": "Ciudad de Mendoza: aprox. 1 hora", "loc.l3": "Camino a Uspallata y la alta montaña",
@@ -1151,27 +1097,39 @@
         "form.okLink": "¿No se abrió? Tocá acá.",
         "plat.regina": "Reservar Regina en Airbnb", "plat.giulia": "Reservar Giulia en Airbnb",
         "foot.text": "Casa de alquiler temporario en Potrerillos, Mendoza, Argentina.",
-        "foot.contact": "Contacto", "foot.book": "Reservá también en", "foot.rights": "Todos los derechos reservados"
+        "foot.contact": "Contacto", "foot.book": "Reservá también en", "foot.rights": "Todos los derechos reservados",
+        "nav.cabin": "La Cabaña",
+        "stay.cta": "Ver fechas disponibles",
+        "stay.airbnb": "Ver en Airbnb",
+        "regina.eyebrow": "La Casa",
+        "regina.title": "Regina, la casa",
+        "regina.sub": "Una casa de montaña frente al Lago Potrerillos",
+        "regina.p1": "Regina mira al Lago Potrerillos y al Cordón del Plata desde cada ventanal. Es una casa de montaña para quienes quieren el paisaje entero para sí: toda la propiedad es de uso exclusivo, sin espacios compartidos con nadie.",
+        "regina.p2": "La suite principal tiene una cama Queen y un balcón privado sobre el lago, con una mesa para desayunar frente al agua. Las cortinas blackout bajan solas cuando querés dormir un rato más. Un segundo balcón se abre hacia el Cordón del Plata, para mirar la cordillera cambiar de color a lo largo del día.",
+        "regina.p3": "El living es amplio y luminoso, con un sofá cama para dos y Smart TV. Cuando baja la temperatura, la chimenea a leña hace el resto. En las noches templadas, el fogonero y la parrilla esperan afuera.",
+        "regina.p4": "Dos baños completos, cocina equipada con rincón de café, aire acondicionado, calefacción, WiFi Starlink y estacionamiento techado completan la estadía. Se acepta una mascota (consultá las condiciones).",
+        "regina.fact1": "Hasta 4 personas",
+        "regina.fact2": "Suite + sofá cama",
+        "regina.fact3": "2 baños",
+        "regina.fact4": "Mínimo 2 noches",
+        "regina.badge": "Entre el 10 % de los mejores alojamientos de Airbnb",
+        "regina.empty": "Las fotos de Regina están en camino.",
+        "giulia.eyebrow": "La Cabaña",
+        "giulia.title": "Giulia, la cabaña",
+        "giulia.sub": "Una cabaña para dos en Potrerillos",
+        "giulia.p1": "Muy pronto vas a encontrar acá la presentación completa de Giulia.",
+        "giulia.fact1": "Hasta 2 personas",
+        "giulia.fact2": "Mínimo 2 noches",
+        "giulia.empty": "Las fotos de Giulia están en camino."
       },
       pt: {
         "meta.title": "VillaMagna Potrerillos | Casa em Mendoza com vistas únicas",
         "meta.desc": "Viva Potrerillos na VillaMagna. Aluguel de casa em Mendoza com conforto, tranquilidade e paisagens inesquecíveis.",
-        "nav.house": "A casa", "nav.gallery": "Galeria", "nav.location": "Localização", "nav.booking": "Reservas", "nav.cta": "Reservar",
+        "nav.house": "A Casa", "nav.location": "Localização", "nav.booking": "Reservas", "nav.cta": "Reservar",
         "hero.eyebrow": "Potrerillos · Mendoza · Argentina",
-        "hero.title": "Seu refúgio entre <em>montanhas e lago</em>",
+        "hero.title": "VillaMagna, seu refúgio entre <em>montanhas e lago</em>",
         "hero.text": "Bem-vindos a um refúgio ideal em Mendoza, cercado de montanhas e lagos, tranquilidade e comodidades pensadas para o seu descanso.",
-        "hero.cta1": "Consultar disponibilidade", "hero.cta2": "Ver fotos",
-        "about.eyebrow": "A casa",
-        "about.title": "Conforto e natureza em um só lugar",
-        "about.p1": "A VillaMagna é uma casa pensada para desconectar: amplas janelas, vista para a Cordilheira dos Andes e o silêncio da montanha, a poucos minutos da represa de Potrerillos.",
-        "about.p2": "Ideal para descansar em família ou com amigos, aproveitar atividades ao ar livre e voltar a um lugar confortável e acolhedor no fim do dia.",
-        "about.cta": "Consultar datas", "about.badge": "Vista para a cordilheira",
-        "f1.title": "Vistas únicas", "f1.text": "Montanhas e lago a partir da casa, com pores do sol inesquecíveis.",
-        "f2.title": "Casa equipada", "f2.text": "Todas as comodidades para uma estadia sem preocupações.",
-        "f3.title": "Tranquilidade", "f3.text": "Um ambiente natural e silencioso para descansar de verdade.",
-        "f4.title": "Aventura por perto", "f4.text": "Rafting, caiaque, trekking e cavalgadas a poucos minutos.",
-        "gallery.eyebrow": "Galeria", "gallery.title": "Conheça a VillaMagna",
-        "gallery.text": "Deslize para percorrer a casa e a paisagem. Toque em uma foto para vê-la em tamanho grande.",
+        "hero.cta1": "Consultar disponibilidade", "hero.cta2": "Conheça as casas",
         "loc.eyebrow": "Localização", "loc.title": "No coração de Potrerillos",
         "loc.text": "A uma hora da cidade de Mendoza, na estrada para a cordilheira, cercados de montanhas e a minutos do lago.",
         "loc.l1": "Represa de Potrerillos a poucos minutos", "loc.l2": "Cidade de Mendoza: aprox. 1 hora", "loc.l3": "Caminho para Uspallata e a alta montanha",
@@ -1199,27 +1157,39 @@
         "form.okLink": "Não abriu? Toque aqui.",
         "plat.regina": "Reservar a Regina no Airbnb", "plat.giulia": "Reservar a Giulia no Airbnb",
         "foot.text": "Casa de aluguel por temporada em Potrerillos, Mendoza, Argentina.",
-        "foot.contact": "Contato", "foot.book": "Reserve também em", "foot.rights": "Todos os direitos reservados"
+        "foot.contact": "Contato", "foot.book": "Reserve também em", "foot.rights": "Todos os direitos reservados",
+        "nav.cabin": "O Chalé",
+        "stay.cta": "Ver datas disponíveis",
+        "stay.airbnb": "Ver no Airbnb",
+        "regina.eyebrow": "A Casa",
+        "regina.title": "Regina, a casa",
+        "regina.sub": "Uma casa de montanha de frente para o Lago Potrerillos",
+        "regina.p1": "Regina olha para o Lago Potrerillos e para o Cordón del Plata de cada janela. É uma casa de montanha para quem quer a paisagem inteira só para si: toda a propriedade é de uso exclusivo, sem espaços compartilhados com ninguém.",
+        "regina.p2": "A suíte principal tem cama Queen e uma varanda privativa sobre o lago, com uma mesa para o café da manhã diante da água. As cortinas blackout descem sozinhas quando você quer dormir um pouco mais. Uma segunda varanda se abre para o Cordón del Plata, para ver a cordilheira mudar de cor ao longo do dia.",
+        "regina.p3": "A sala é ampla e iluminada, com sofá-cama para duas pessoas e Smart TV. Quando a temperatura cai, a lareira a lenha faz o resto. Nas noites amenas, o fogo de chão e a churrasqueira esperam lá fora.",
+        "regina.p4": "Dois banheiros completos, cozinha equipada com cantinho do café, ar-condicionado, aquecimento, Wi-Fi Starlink e estacionamento coberto completam a estadia. Aceitamos um animal de estimação (consulte as condições).",
+        "regina.fact1": "Até 4 pessoas",
+        "regina.fact2": "Suíte + sofá-cama",
+        "regina.fact3": "2 banheiros",
+        "regina.fact4": "Mínimo 2 noites",
+        "regina.badge": "Entre os 10 % melhores acomodações do Airbnb",
+        "regina.empty": "As fotos da Regina estão a caminho.",
+        "giulia.eyebrow": "O Chalé",
+        "giulia.title": "Giulia, o chalé",
+        "giulia.sub": "Um chalé para dois em Potrerillos",
+        "giulia.p1": "Em breve você vai encontrar aqui a apresentação completa da Giulia.",
+        "giulia.fact1": "Até 2 pessoas",
+        "giulia.fact2": "Mínimo 2 noites",
+        "giulia.empty": "As fotos da Giulia estão a caminho."
       },
       en: {
         "meta.title": "VillaMagna Potrerillos | House in Mendoza with stunning views",
         "meta.desc": "Experience Potrerillos at VillaMagna. Holiday house rental in Mendoza with comfort, peace and unforgettable scenery.",
-        "nav.house": "The house", "nav.gallery": "Gallery", "nav.location": "Location", "nav.booking": "Book", "nav.cta": "Book now",
+        "nav.house": "The House", "nav.location": "Location", "nav.booking": "Book", "nav.cta": "Book now",
         "hero.eyebrow": "Potrerillos · Mendoza · Argentina",
-        "hero.title": "Your retreat between <em>mountains and lake</em>",
+        "hero.title": "VillaMagna, your retreat between <em>mountains and lake</em>",
         "hero.text": "Welcome to an ideal retreat in Mendoza, surrounded by mountains and lakes, with peace and comforts designed for your rest.",
-        "hero.cta1": "Check availability", "hero.cta2": "See photos",
-        "about.eyebrow": "The house",
-        "about.title": "Comfort and nature in one place",
-        "about.p1": "VillaMagna is a house designed for unwinding: large windows, views of the Andes and the quiet of the mountains, just minutes from the Potrerillos reservoir.",
-        "about.p2": "Perfect for relaxing with family or friends, enjoying outdoor activities and coming back to a cosy, comfortable place at the end of the day.",
-        "about.cta": "Check dates", "about.badge": "Andes views",
-        "f1.title": "Stunning views", "f1.text": "Mountains and lake from the house, with unforgettable sunsets.",
-        "f2.title": "Fully equipped", "f2.text": "Everything you need for a worry-free stay.",
-        "f3.title": "Peace and quiet", "f3.text": "A natural, silent setting to truly rest.",
-        "f4.title": "Adventure nearby", "f4.text": "Rafting, kayaking, trekking and horse riding just minutes away.",
-        "gallery.eyebrow": "Gallery", "gallery.title": "Discover VillaMagna",
-        "gallery.text": "Swipe to explore the house and the landscape. Tap a photo to see it full size.",
+        "hero.cta1": "Check availability", "hero.cta2": "Meet the houses",
         "loc.eyebrow": "Location", "loc.title": "In the heart of Potrerillos",
         "loc.text": "One hour from Mendoza city, on the road to the Andes, surrounded by mountains and minutes from the lake.",
         "loc.l1": "Potrerillos reservoir just minutes away", "loc.l2": "Mendoza city: approx. 1 hour", "loc.l3": "On the way to Uspallata and the high Andes",
@@ -1247,7 +1217,30 @@
         "form.okLink": "Didn't open? Tap here.",
         "plat.regina": "Book Regina on Airbnb", "plat.giulia": "Book Giulia on Airbnb",
         "foot.text": "Holiday house rental in Potrerillos, Mendoza, Argentina.",
-        "foot.contact": "Contact", "foot.book": "Also book on", "foot.rights": "All rights reserved"
+        "foot.contact": "Contact", "foot.book": "Also book on", "foot.rights": "All rights reserved",
+        "nav.cabin": "The Cabin",
+        "stay.cta": "See available dates",
+        "stay.airbnb": "View on Airbnb",
+        "regina.eyebrow": "The House",
+        "regina.title": "Regina, the house",
+        "regina.sub": "A mountain house facing Lake Potrerillos",
+        "regina.p1": "Regina looks out over Lake Potrerillos and the Cordón del Plata from every window. It is a mountain house for people who want the whole landscape to themselves: the entire property is for your exclusive use, with no shared spaces.",
+        "regina.p2": "The main suite has a Queen bed and a private balcony over the lake, with a table for breakfast by the water. The blackout blinds lower on their own when you want to sleep in. A second balcony opens toward the Cordón del Plata, where you can watch the mountains change color through the day.",
+        "regina.p3": "The living room is spacious and bright, with a sofa bed for two and a Smart TV. When the temperature drops, the wood-burning fireplace does the rest. On mild nights, the fire pit and the grill are waiting outside.",
+        "regina.p4": "Two full bathrooms, an equipped kitchen with a coffee corner, air conditioning, heating, Starlink Wi-Fi and covered parking round out your stay. One pet is welcome (ask about the conditions).",
+        "regina.fact1": "Up to 4 guests",
+        "regina.fact2": "Suite + sofa bed",
+        "regina.fact3": "2 bathrooms",
+        "regina.fact4": "2-night minimum",
+        "regina.badge": "In the top 10% of homes on Airbnb",
+        "regina.empty": "Photos of Regina are on their way.",
+        "giulia.eyebrow": "The Cabin",
+        "giulia.title": "Giulia, the cabin",
+        "giulia.sub": "A cabin for two in Potrerillos",
+        "giulia.p1": "The full introduction to Giulia is coming soon.",
+        "giulia.fact1": "Up to 2 guests",
+        "giulia.fact2": "2-night minimum",
+        "giulia.empty": "Photos of Giulia are on their way."
       }
     };
     var HTML_LANG = { es: "es-AR", pt: "pt-BR", en: "en" };
@@ -1325,63 +1318,80 @@
         document.querySelectorAll(".reveal").forEach(function (el) { el.classList.add("visible"); });
       }
 
-      /* ---------- Galería ---------- */
-      var mainWrap = document.getElementById("galleryMain");
-      var thumbWrap = document.getElementById("galleryThumbs");
-      PHOTOS.forEach(function (src, i) {
-        var alt = "VillaMagna Potrerillos - foto " + (i + 1);
-        mainWrap.insertAdjacentHTML("beforeend",
-          '<div class="swiper-slide"><img src="' + src + '" alt="' + alt + '" data-index="' + i + '" loading="lazy"></div>');
-        thumbWrap.insertAdjacentHTML("beforeend",
-          '<div class="swiper-slide"><img src="' + src + '" alt="" loading="lazy"></div>');
-      });
-
-      var mainSwiper = null;
-      if (window.Swiper) {
-        var thumbs = new Swiper(".gallery-thumbs", {
+      /* ---------- Carruseles de Regina y Giulia ---------- */
+      var swipers = {};
+      document.querySelectorAll(".stay-gallery").forEach(function (box) {
+        var key = box.dataset.photos;
+        var list = PHOTOS[key] || [];
+        if (!list.length) { box.classList.add("is-empty"); return; }
+        var mainWrap = box.querySelector(".gallery-main .swiper-wrapper");
+        var thumbWrap = box.querySelector(".gallery-thumbs .swiper-wrapper");
+        var name = key.charAt(0).toUpperCase() + key.slice(1);
+        list.forEach(function (src, i) {
+          var alt = name + " · VillaMagna Potrerillos - foto " + (i + 1);
+          mainWrap.insertAdjacentHTML("beforeend",
+            '<div class="swiper-slide"><img src="' + src + '" alt="' + alt + '" data-set="' + key + '" data-index="' + i + '" loading="lazy"></div>');
+          thumbWrap.insertAdjacentHTML("beforeend",
+            '<div class="swiper-slide"><img src="' + src + '" alt="" loading="lazy"></div>');
+        });
+        if (!window.Swiper) return;
+        var thumbs = new Swiper(box.querySelector(".gallery-thumbs"), {
           slidesPerView: 3.5,
           spaceBetween: 10,
           watchSlidesProgress: true,
-          breakpoints: { 600: { slidesPerView: 5.5 }, 980: { slidesPerView: 8 } }
+          breakpoints: { 600: { slidesPerView: 5.5 }, 980: { slidesPerView: 5 } }
         });
-        mainSwiper = new Swiper(".gallery-main", {
-          loop: true,
+        swipers[key] = new Swiper(box.querySelector(".gallery-main"), {
+          loop: list.length > 1,
           speed: 700,
           grabCursor: true,
-          keyboard: { enabled: true },
-          autoplay: { delay: 5000, disableOnInteraction: false, pauseOnMouseEnter: true },
-          navigation: { nextEl: ".gallery-main .swiper-button-next", prevEl: ".gallery-main .swiper-button-prev" },
-          pagination: { el: ".gallery-main .swiper-pagination", type: "fraction" },
+          keyboard: { enabled: true, onlyInViewport: true },
+          navigation: { nextEl: box.querySelector(".swiper-button-next"), prevEl: box.querySelector(".swiper-button-prev") },
+          pagination: { el: box.querySelector(".swiper-pagination"), type: "fraction" },
           thumbs: { swiper: thumbs }
         });
-      }
+      });
+
+      // "Ver fechas disponibles": elige la propiedad en el formulario de reservas
+      document.querySelectorAll("[data-pick]").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var radio = document.querySelector('input[name="propiedad"][value="' + a.dataset.pick + '"]');
+          if (radio && !radio.checked) { radio.checked = true; radio.dispatchEvent(new Event("change")); }
+        });
+      });
 
       /* ---------- Foto en pantalla completa ---------- */
       var lb = document.getElementById("lightbox");
       var lbImg = document.getElementById("lbImg");
-      var lbIndex = 0;
+      var lbIndex = 0, lbSet = "regina";
       function showPhoto(i) {
-        lbIndex = (i + PHOTOS.length) % PHOTOS.length;
-        lbImg.src = PHOTOS[lbIndex];
-        lbImg.alt = "VillaMagna Potrerillos - foto " + (lbIndex + 1);
+        var list = PHOTOS[lbSet];
+        lbIndex = (i + list.length) % list.length;
+        lbImg.src = list[lbIndex];
+        lbImg.alt = lbSet.charAt(0).toUpperCase() + lbSet.slice(1) + " · VillaMagna Potrerillos - foto " + (lbIndex + 1);
       }
-      function openLb(i) {
+      function openLb(set, i) {
+        lbSet = set;
+        var mainSwiper = swipers[lbSet];
         showPhoto(i);
         lb.classList.add("open");
         document.body.style.overflow = "hidden";
         if (mainSwiper && mainSwiper.autoplay) mainSwiper.autoplay.stop();
       }
       function closeLb() {
+        var mainSwiper = swipers[lbSet];
         lb.classList.remove("open");
         document.body.style.overflow = "";
         if (mainSwiper) {
-          mainSwiper.slideToLoop(lbIndex, 0);
+          if (mainSwiper.params.loop) mainSwiper.slideToLoop(lbIndex, 0); else mainSwiper.slideTo(lbIndex, 0);
           if (mainSwiper.autoplay) mainSwiper.autoplay.start();
         }
       }
-      mainWrap.addEventListener("click", function (e) {
-        var img = e.target.closest("img[data-index]");
-        if (img) openLb(parseInt(img.dataset.index, 10));
+      document.querySelectorAll(".stay-gallery .gallery-main").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          var img = e.target.closest("img[data-index]");
+          if (img) openLb(img.dataset.set, parseInt(img.dataset.index, 10));
+        });
       });
       document.getElementById("lbClose").addEventListener("click", closeLb);
       document.getElementById("lbPrev").addEventListener("click", function () { showPhoto(lbIndex - 1); });

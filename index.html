@@ -15,7 +15,7 @@
   <meta property="og:description" content="Viví Potrerillos en VillaMagna. Alquiler de casa en Mendoza con confort, tranquilidad y paisajes inolvidables.">
   <meta property="og:url" content="https://villamagnamza.com.ar/">
   <!-- EDITAR: cuando las fotos estén en la carpeta img/, cambiar por la foto de portada -->
-  <meta property="og:image" content="https://villamagnamza.com.ar/img/portada.jpg">
+  <meta property="og:image" content="https://bernie-hash.github.io/villamagna/img/compartir.jpg">
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="img/favicon.png">
@@ -30,7 +30,7 @@
     "url": "https://villamagnamza.com.ar/",
     "logo": "https://villamagnamza.com.ar/img/logo-claro.png",
     "email": "villamagna.mza@gmail.com",
-    "image": "https://villamagnamza.com.ar/img/portada.jpg",
+    "image": "https://bernie-hash.github.io/villamagna/img/compartir.jpg",
     "address": { "@type": "PostalAddress", "addressLocality": "Potrerillos", "addressRegion": "Mendoza", "addressCountry": "AR" },
     "geo": { "@type": "GeoCoordinates", "latitude": -32.972547, "longitude": -69.192358 },
     "sameAs": ["https://www.instagram.com/villamagna_mendoza/"]
@@ -253,7 +253,7 @@
         linear-gradient(180deg, rgba(20, 30, 24, 0.55) 0%, rgba(20, 30, 24, 0.25) 45%, rgba(20, 30, 24, 0.75) 100%),
         url("img/portada.jpg");
       background-size: cover;
-      background-position: center;
+      background-position: center 70%;
     }
     .hero-content { max-width: 720px; padding-top: 72px; }
     .hero .eyebrow { color: var(--sand); }
@@ -1058,9 +1058,10 @@
 
     // EDITAR: fotos de cada propiedad, en el orden en que aparecen en su carrusel.
     // Subir las fotos a img/regina/ e img/giulia/ y listarlas acá, por ejemplo "img/regina/01.jpg".
+    // Cada foto lleva al lado su miniatura con "-mini" en el nombre (por ejemplo img/regina/01-mini.jpg).
     // Mientras una lista esté vacía, su carrusel muestra el aviso "Las fotos están en camino".
     var PHOTOS = {
-      regina: [],
+      regina: ["img/regina/02.jpg", "img/regina/03.jpg", "img/regina/04.jpg", "img/regina/05.jpg", "img/regina/06.jpg", "img/regina/07.jpg", "img/regina/08.jpg", "img/regina/09.jpg", "img/regina/10.jpg", "img/regina/11.jpg", "img/regina/12.jpg", "img/regina/13.jpg", "img/regina/14.jpg", "img/regina/01.jpg", "img/regina/15.jpg", "img/regina/16.jpg", "img/regina/17.jpg"],
       giulia: []
     };
 
@@ -1356,7 +1357,7 @@
           mainWrap.insertAdjacentHTML("beforeend",
             '<div class="swiper-slide"><img src="' + src + '" alt="' + alt + '" data-set="' + key + '" data-index="' + i + '" loading="lazy"></div>');
           thumbWrap.insertAdjacentHTML("beforeend",
-            '<div class="swiper-slide"><img src="' + src + '" alt="" loading="lazy"></div>');
+            '<div class="swiper-slide"><img src="' + src.replace(/(\.\w+)$/, "-mini$1") + '" alt="" loading="lazy"></div>');
         });
         if (!window.Swiper) return;
         var thumbs = new Swiper(box.querySelector(".gallery-thumbs"), {
